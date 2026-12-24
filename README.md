@@ -3,10 +3,7 @@
 Run one prompt across several DigitalOcean models and compare the answers side by side, with speed, cost and an unbiased AI evaluation in one view.
 
 ## Demo
-
-[![Watch the demo](docs/screenshots/demo-thumbnail.png)](https://github.com/desik1998/do-model-eval-playground/releases/download/demo-video/model-eval-playground-demo.mp4)
-
-**[Watch the demo video](https://github.com/desik1998/do-model-eval-playground/releases/download/demo-video/model-eval-playground-demo.mp4)** (10:41, MP4, played at 1.5×)
+https://github.com/user-attachments/assets/2db1bb43-4c17-4321-9d75-6e3b75585307
 
 | Time | Section |
 | --- | --- |
