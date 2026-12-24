@@ -11,7 +11,7 @@
 | 5 | Partial failures | Each failed card shows its reason and a Retry button while the others continue | Failing the whole comparison | One slow or broken model should never cost the customer the other answers. | [FR 14, 17](design.md#31-functional-requirements) |
 | 6 | Reruns | Results stay on screen until Run, and only changed models run again | Clearing results on every edit; regenerating every model | Customers can compare old answers while deciding what to change, and save time and cost when only one model changes. | [5.3](design.md#53-design-decisions), [FR 12, 13](design.md#31-functional-requirements) |
 | 7 | Settings | Edits apply on Run, and invalid values block Run | An Apply button per model | It takes fewer clicks, and mistakes are caught before they reach the provider. | [Screens](screens.md) |
-| 8 | Reasoning wait | A "Thinking…" status with a timer | Streaming the model's reasoning text | It shows progress during reasoning that can last 30 seconds or more, without adding stream events to the PoC. | [Screens](screens.md), [Production readiness](production-readiness.md) |
+| 8 | Reasoning wait | A "Thinking…" status with a timer | Streaming the model's reasoning text or empty | It shows progress during reasoning that can last 30 seconds or more. | [Screens](screens.md), [Production readiness](production-readiness.md) |
 
 ## Tech
 
