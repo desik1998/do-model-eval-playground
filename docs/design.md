@@ -179,7 +179,7 @@ sequenceDiagram
 
 | S No | Choice and Explanation | Pros | Cons |
 | :---: | :---- | :---- | :---- |
-| 1 | **App Platform:** managed platform that builds from GitHub, with HTTPS, health checks, secrets and autoscaling built in. | Least to operate. Deploys from GitHub. The frontend and backend share one URL. Autoscales on requests per second or P95 latency. | Limited custom scaling metrics. The edge cache must be off for SSE. No published request timeout. |
+| 1 | **App Platform:** managed platform that builds from GitHub, with HTTPS, health checks, secrets and autoscaling built in. | Least to operate. Deploys from GitHub. The frontend and backend share one URL. Autoscales on requests per second or P95 latency. | Limited custom scaling metrics. Turning off the edge cache for SSE requires a custom domain. No published request timeout. |
 | 2 | **Droplets:** virtual machines you manage yourself. | Full control and the cheapest instances. | OS patching, HTTPS, deploys and scaling are all manual. |
 | 3 | **DOKS:** managed Kubernetes. | Custom scaling (for example, on open streams), workload isolation and rollout control. | Cluster operations are too heavy for a PoC. |
 | 4 | **Functions:** serverless functions. | No servers, and you pay per use. | Response size is limited (1 MB) and runs are capped at 15 minutes, with cold starts. Better suited to background jobs than to the interactive stream. |

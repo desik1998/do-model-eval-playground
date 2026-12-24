@@ -1,17 +1,17 @@
-# Repository: desik1998/do-model-eval-playground. Change both references if you fork it.
+# Repository: desik1998/do-model-eval-playground. Change the reference if you fork it.
 name: model-eval-playground
 region: nyc
-# The CDN cache can buffer Server-Sent Events. App Platform requires this for SSE streaming.
-# It also disables CDN caching of the static frontend.
-disable_edge_cache: true
+# The backend serves the built frontend, so the UI and API share one origin.
+# The stream sends Cache-Control: no-store, no-transform so the edge does not cache or buffer it.
+# disable_edge_cache would add a guarantee, but App Platform allows it only with a custom domain.
 services:
-  - name: backend
+  - name: web
     github:
       repo: desik1998/do-model-eval-playground
       branch: main
       deploy_on_push: false
-    source_dir: /backend
-    dockerfile_path: backend/Dockerfile
+    source_dir: /
+    dockerfile_path: Dockerfile
     http_port: 8080
     instance_count: 1
     instance_size_slug: apps-s-1vcpu-2gb
@@ -24,25 +24,5 @@ services:
       - key: INFERENCE_MODE
         scope: RUN_TIME
         value: live
-static_sites:
-  - name: frontend
-    github:
-      repo: desik1998/do-model-eval-playground
-      branch: main
-      deploy_on_push: false
-    source_dir: /frontend
-    build_command: npm ci --include=dev && npm run build
-    output_dir: dist
-ingress:
-  rules:
-    - match:
-        path:
-          prefix: /api
-      component:
-        name: backend
-        preserve_path_prefix: true
-    - match:
-        path:
-          prefix: /
-      component:
-        name: frontend
+    routes:
+      - path: /

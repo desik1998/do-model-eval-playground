@@ -83,15 +83,15 @@ The live browser tests are skipped by default because they call real models. To 
 
 The app runs on DigitalOcean App Platform using [.do/app.yaml](.do/app.yaml):
 
-- **Frontend:** a static site built from `/frontend`.
-- **Backend:** a web service built from `backend/Dockerfile`. Requests to `/api` are routed to it.
-- **Streaming:** `disable_edge_cache: true` is set, because the CDN would otherwise buffer the stream.
+- **One service:** the root [Dockerfile](Dockerfile) builds the frontend, bundles it into the backend, and serves both from one URL.
+- **Live mode:** the spec sets `INFERENCE_MODE=live`. `MODEL_ACCESS_KEY` is stored as an encrypted secret in the app, never in the repo.
+- **Streaming:** the stream is sent with `Cache-Control: no-store, no-transform` so the edge passes it through. App Platform's `disable_edge_cache` setting requires a custom domain, so it is not used.
 
-To deploy:
+To deploy your own copy:
 
-1. Replace `OWNER/REPOSITORY` in `.do/app.yaml` with your GitHub repository.
-2. Create the app from the spec.
-3. Set `INFERENCE_MODE=live`, and add `MODEL_ACCESS_KEY` as an encrypted secret in the App Platform console.
+1. Change the `repo` in `.do/app.yaml` to your GitHub repository.
+2. Create the app from the spec, then add `MODEL_ACCESS_KEY` as an encrypted secret in the App Platform console.
+3. For later spec changes, start from `doctl apps spec get <app-id>`, so the stored secret is kept.
 
 The demo is public and live for the review window, with no login or spending cap. It will be taken down after the review. See [Production readiness](docs/production-readiness.md) for what a real launch needs.
 
@@ -102,5 +102,6 @@ backend/    Spring Boot API: controller, service, client, model, dto
 frontend/   React + TypeScript UI, with Playwright tests in e2e/
 docs/       Design, screens, API, production readiness, roadmap
 .do/        App Platform spec
+Dockerfile  One image: builds the frontend and serves it from the backend
 AGENTS.md   Guidance for coding agents
 ```
