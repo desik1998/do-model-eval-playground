@@ -21,6 +21,7 @@ public record PlaygroundResponse(
       int maxOutputTokens,
       List<String> supportedParameters,
       boolean exclusiveSampling,
+      boolean reasoning,
       List<String> reasoningEfforts,
       String reference) {
     public static ModelResponse from(Model model) {
@@ -34,6 +35,7 @@ public record PlaygroundResponse(
           model.outputTokenLimit(),
           model.supportedParameters(),
           model.exclusiveSampling(),
+          model.reasoning(),
           model.reasoningEfforts(),
           model.reference());
     }

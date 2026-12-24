@@ -32,6 +32,7 @@ The Playground backend has two endpoints under `/api/v1`. Requests and responses
       "maxOutputTokens": 16384,
       "supportedParameters": ["temperature", "topP", "topK", "reasoningEffort"],
       "exclusiveSampling": false,
+      "reasoning": false,
       "reasoningEfforts": ["low", "medium", "high"],
       "reference": "Text · General purpose"
     }
@@ -42,6 +43,7 @@ The Playground backend has two endpoints under `/api/v1`. Requests and responses
 - `parameterConstraints` holds the ranges shared by all models. `exclusiveMin: true` means the minimum itself is not allowed, so Top P must be above 0.
 - `maxOutputTokens` is the most a model may be asked for: 16,384, or less if DigitalOcean publishes a lower limit.
 - `supportedParameters` and `reasoningEfforts` list what each model accepts. If `exclusiveSampling` is true, send temperature or Top P, not both.
+- `reasoning` is true when the model reasons by default before answering. A request with `reasoningEffort` also reasons. The UI shows "Thinking…" for these until the first token, and the backend allows a longer first-token wait.
 
 ## 2. Run a comparison
 

@@ -9,9 +9,10 @@ type Options = {
   settings: (id: string) => Settings
   evaluate: boolean
   evaluatorId: string
+  thinks: (id: string) => boolean
 }
 
-export function useComparison({ prompt, ids, settings, evaluate, evaluatorId }: Options) {
+export function useComparison({ prompt, ids, settings, evaluate, evaluatorId, thinks }: Options) {
   const [busy, setBusy] = useState(false)
   const active = useRef(false)
   const [error, setError] = useState('')
@@ -45,7 +46,9 @@ export function useComparison({ prompt, ids, settings, evaluate, evaluatorId }: 
     }))
     const evaluationEnabled = selectedIds.length > 1 && evaluate
     const rows: Record<string, Row> = evaluationOnly && run ? { ...run.rows } : {}
-    for (const choice of choices) rows[choice.modelId] = { state: 'Waiting', text: '' }
+    for (const choice of choices) {
+      rows[choice.modelId] = { state: 'Waiting', text: '', thinks: !choice.previousResult && thinks(choice.modelId) }
+    }
     // Keep unsuccessful cards visible during an evaluation-only retry.
     for (const id of ids) {
       if (!rows[id]) rows[id] = { state: 'Failed', text: '', error: 'No completed response.' }

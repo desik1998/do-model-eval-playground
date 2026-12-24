@@ -329,6 +329,7 @@ input[type='number'] {
 }
 .helper,
 .editor,
+.thinking,
 .error {
   background: #f6f9fe;
   padding: 12px 17px;

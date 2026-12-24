@@ -35,14 +35,22 @@ function Playground({ config }: { config: PlaygroundResponse }) {
   const settings = (id: string) => params[id] ?? defaults
   const { busy, error, run, missing, stale, clearError, execute } = useComparison({
     prompt, ids, settings, evaluate, evaluatorId,
+    // Same rule as the backend's longer first-token wait for reasoning requests.
+    thinks: (id) => model(id).reasoning || !!settings(id).reasoningEffort,
   })
   const canEvaluate = ids.length > 1
-  const valid = !!prompt.trim() && ids.length > 0
+  // An open settings panel with an invalid field blocks Run. Valid edits are already applied.
+  const [settingsValid, setSettingsValid] = useState(true)
+  const valid = !!prompt.trim() && ids.length > 0 && settingsValid
   // Edits keep the last results visible. Run replaces them, and cached answers are keyed by
   // prompt and settings, so only unchanged models are reused.
   function changed() {
     clearError()
+    closeEditor()
+  }
+  function closeEditor() {
     edit('')
+    setSettingsValid(true)
   }
   function changePrompt(p: string) {
     write(p)
@@ -91,7 +99,7 @@ function Playground({ config }: { config: PlaygroundResponse }) {
                 <button
                   aria-label={'Settings for ' + model(id).name}
                   aria-expanded={editor === id}
-                  onClick={() => edit(editor === id ? '' : id)}
+                  onClick={() => (editor === id ? closeEditor() : edit(id))}
                 >
                   <SlidersHorizontal size={15} />
                   <span>Settings</span>
@@ -113,7 +121,7 @@ function Playground({ config }: { config: PlaygroundResponse }) {
             <button
               className="add"
               onClick={() => {
-                edit('')
+                closeEditor()
                 showPicker(true)
               }}
             >
@@ -140,11 +148,12 @@ function Playground({ config }: { config: PlaygroundResponse }) {
               m={model(editor)}
               limits={config.parameterConstraints}
               initial={settings(editor)}
-              close={() => edit('')}
-              onApply={(s) => {
-                configure({ ...params, [editor]: s })
-                changed()
+              close={closeEditor}
+              onChange={(s) => {
+                configure((current) => ({ ...current, [editor]: s }))
+                clearError()
               }}
+              onValidity={setSettingsValid}
             />
           )}
           <div className="runbar">
@@ -177,7 +186,7 @@ function Playground({ config }: { config: PlaygroundResponse }) {
               )}
             </div>
             <div className="flex flex-wrap gap-3 items-center">
-              <button disabled={!valid || !!editor} className="primary" onClick={() => execute()}>
+              <button disabled={!valid} className="primary" onClick={() => execute()}>
                 {busy ? (
                   <LoaderCircle size={16} className="animate-spin" />
                 ) : (
@@ -195,7 +204,7 @@ function Playground({ config }: { config: PlaygroundResponse }) {
           </div>
           {missing < ids.length && !busy && (
             <div className="reuse">
-              <button className="link" disabled={!valid || !!editor} onClick={() => execute('all')}>
+              <button className="link" disabled={!valid} onClick={() => execute('all')}>
                 Run all again
               </button>
             </div>

@@ -9,6 +9,8 @@ export type Row = {
   state: 'Waiting' | 'Streaming' | 'Complete' | 'Existing' | 'Failed'
   result?: Result
   error?: string
+  // The model reasons before its first visible token, so the card shows Thinking while it waits.
+  thinks?: boolean
 }
 export type Run = {
   setup: string

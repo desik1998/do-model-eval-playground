@@ -76,6 +76,19 @@ function useOverflow(enabled: boolean) {
   return { content, overflows }
 }
 
+// Seconds since the card started waiting, while the model reasons before its first token.
+function useThinkingSeconds(active: boolean) {
+  const [seconds, setSeconds] = useState(0)
+  useEffect(() => {
+    if (!active) return
+    const started = Date.now()
+    setSeconds(0)
+    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - started) / 1000)), 1000)
+    return () => clearInterval(timer)
+  }, [active])
+  return seconds
+}
+
 // A one-line plain-text preview for collapsed cards.
 function preview(text: string) {
   return text.replace(/```[\s\S]*?```/g, ' [code] ').replace(/[#>*_`|~-]+/g, ' ').replace(/\s+/g, ' ').trim()
@@ -101,12 +114,14 @@ export default function ResponseCard({
   const { content, overflows } = useOverflow(collapsible && open)
   const collapsed = collapsible && !expanded
   const bodyId = 'response-' + model.id
+  const thinking = row.state === 'Waiting' && !!row.thinks
+  const thinkingSeconds = useThinkingSeconds(thinking)
   const status = (
     <span className={'status ' + (failed ? 'failed' : metrics ? 'ok' : '')} role="status">
       {failed ? <TriangleAlert size={13} /> : metrics ? <Check size={14} /> : (
         <LoaderCircle size={13} className="animate-spin" />
       )}
-      {row.state}
+      {thinking ? 'Thinking… ' + thinkingSeconds + ' s' : row.state}
     </span>
   )
   return (
@@ -147,6 +162,9 @@ export default function ResponseCard({
         style={collapsed ? { maxHeight: PREVIEW_HEIGHT_PX, overflow: 'hidden' } : undefined}
       >
         <div ref={content}>
+          {thinking && (
+            <p className="thinking">Reasoning before answering. The answer streams once the model starts writing.</p>
+          )}
           <ResponseText text={row.text} />
           {row.state === 'Streaming' && <span className="caret" />}
           {row.error && <p className="error">{row.error}</p>}
@@ -171,7 +189,7 @@ export default function ResponseCard({
       )}
       {showBody && <div className="reply-foot">
         <span>
-          {metrics ? (metrics.outputTokens ?? '—') + ' output tokens' : failed ? 'Incomplete' : 'Generating…'}
+          {metrics ? (metrics.outputTokens ?? '—') + ' output tokens' : failed ? 'Incomplete' : thinking ? 'Thinking…' : 'Generating…'}
         </span>
         <div className="flex items-center flex-wrap gap-2">
           {!!row.text && <CopyButton label="Copy response" text={() => row.text} />}

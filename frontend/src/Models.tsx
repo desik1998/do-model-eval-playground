@@ -108,31 +108,34 @@ export function Picker({
     </dialog>
   )
 }
+// Edits apply as you type and take effect on the next Run. Only valid values are applied, so an
+// invalid field never reaches the request. Cancel restores the values from when the panel opened.
 export function Editor({
   m,
   initial,
   limits,
-  onApply,
+  onChange,
+  onValidity,
   close,
 }: {
   m: Model
   initial: Settings
   limits: ParameterConstraints
-  onApply: (next: Settings) => void
+  onChange: (next: Settings) => void
+  onValidity: (valid: boolean) => void
   close: () => void
 }) {
+  const [opened] = useState(initial)
   const [v, set] = useState(initial)
   const outputLimit = m.maxOutputTokens
-  const dual = m.exclusiveSampling && v.temperature != null && v.topP != null
-  const invalidTopP = limits.topP.exclusiveMin && v.topP === limits.topP.min
+  const problem = settingsProblem(v, m, limits)
+  useEffect(() => onValidity(!problem), [problem, onValidity])
+  function update(next: Settings) {
+    set(next)
+    if (!settingsProblem(next, m, limits)) onChange(next)
+  }
   return (
-    <form
-      className="editor"
-      onSubmit={(e) => {
-        e.preventDefault()
-        if (!dual && !invalidTopP) onApply(v)
-      }}
-    >
+    <form className="editor" onSubmit={(e) => e.preventDefault()}>
       <div className="flex justify-between items-center">
         <b className="flex gap-2 items-center">
           <SlidersHorizontal size={16} />
@@ -153,7 +156,7 @@ export function Editor({
             min={limits.minOutputTokens}
             max={outputLimit}
             value={v.maxOutputTokens || ''}
-            onChange={(e) => set({ ...v, maxOutputTokens: Number(e.target.value) })}
+            onChange={(e) => update({ ...v, maxOutputTokens: Number(e.target.value) })}
           />
           <small id="model-output-limit">
             Max {outputLimit.toLocaleString('en-US')} tokens
@@ -165,7 +168,7 @@ export function Editor({
             <select
               aria-label="Reasoning effort"
               value={v.reasoningEffort ?? ''}
-              onChange={(e) => set({ ...v, reasoningEffort: e.target.value || undefined })}
+              onChange={(e) => update({ ...v, reasoningEffort: e.target.value || undefined })}
             >
               <option value="">Model default</option>
               {m.reasoningEfforts.map((level) => (
@@ -189,26 +192,53 @@ export function Editor({
                 placeholder="Model default"
                 value={v[k] ?? ''}
                 onChange={(e) =>
-                  set({ ...v, [k]: e.target.value === '' ? undefined : Number(e.target.value) })
+                  update({ ...v, [k]: e.target.value === '' ? undefined : Number(e.target.value) })
                 }
               />
             </label>
           ))}
       </div>
-      {dual && <small role="alert">Choose either temperature or Top P.</small>}
-      {invalidTopP && <small role="alert">Top P must be greater than {limits.topP.min}.</small>}
+      {problem && <small role="alert">{problem}</small>}
       <div className="flex gap-3 items-center flex-wrap">
-        <button type="button" className="link mr-auto" onClick={() => set({ maxOutputTokens: limits.defaultMaxOutputTokens })}>
+        <button type="button" className="link" onClick={() => update({ maxOutputTokens: limits.defaultMaxOutputTokens })}>
           <RotateCcw size={14} />
           Reset defaults
         </button>
-        <button type="button" className="soft" onClick={close}>
+        <small className="mr-auto">Changes apply when you click Run.</small>
+        <button
+          type="button"
+          className="soft"
+          onClick={() => {
+            onChange(opened)
+            close()
+          }}
+        >
           Cancel
-        </button>
-        <button className="primary" disabled={dual || invalidTopP}>
-          Apply settings
         </button>
       </div>
     </form>
   )
+}
+
+// The first reason these settings cannot be sent, or an empty string when they are valid.
+function settingsProblem(v: Settings, m: Model, limits: ParameterConstraints) {
+  const tokens = v.maxOutputTokens
+  if (!Number.isInteger(tokens) || tokens < limits.minOutputTokens || tokens > m.maxOutputTokens) {
+    return 'Max output tokens must be a whole number from ' + limits.minOutputTokens.toLocaleString('en-US') +
+      ' to ' + m.maxOutputTokens.toLocaleString('en-US') + '.'
+  }
+  if (m.exclusiveSampling && v.temperature != null && v.topP != null) {
+    return 'Choose either temperature or Top P.'
+  }
+  const names = { temperature: 'Temperature', topP: 'Top P', topK: 'Top K' }
+  for (const k of ['temperature', 'topP', 'topK'] as const) {
+    const value = v[k]
+    if (value == null) continue
+    const range = limits[k]
+    const tooLow = range.exclusiveMin ? value <= range.min : value < range.min
+    if (Number.isNaN(value) || tooLow || value > range.max || (k === 'topK' && !Number.isInteger(value))) {
+      return names[k] + ' must be ' + (range.exclusiveMin ? 'greater than ' : 'from ') + range.min + ' to ' + range.max + '.'
+    }
+  }
+  return ''
 }

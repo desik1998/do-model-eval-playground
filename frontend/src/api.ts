@@ -19,6 +19,7 @@ export type Model = {
   outputUsdPerMillionTokens: number
   supportedParameters: string[]
   exclusiveSampling: boolean
+  reasoning: boolean
   reasoningEfforts: string[]
   reference: string
 }
