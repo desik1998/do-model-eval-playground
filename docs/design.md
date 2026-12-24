@@ -4,15 +4,17 @@
 
 **As stated in the assessment:** *Many customers have Model FOMO where they are worried if they picked the right model for a given prompt.*
 
-**Interpretation of Model FOMO**: With multiple models available, customers may wonder whether another model could provide a better response, respond faster or achieve similar results at a lower cost. The effort required to evaluate alternatives, differences in model capabilities and frequent releases of new models may further contribute to this uncertainty.
+**Interpretation of Model FOMO:** The right model depends on what a customer values. A support bot needs answers that are cheap and fast. A legal or medical assistant needs the best answer, whatever it costs. A live chat needs the first words to arrive instantly.
 
-This uncertainty may lead customers to spend additional time experimenting with models, incur unnecessary inference costs or settle for a model that does not adequately meet their needs.
+The differences between models are large. DigitalOcean's models differ up to 17× in list price, and the real cost of a response also depends on how many tokens each model uses.
+
+Finding the right model for a given priority is hard. Leaderboards don't test the customer's own prompts, comparing by hand is slow, and judging quality is guesswork. Frequent model releases add to the uncertainty. As a result, customers overpay, spend time experimenting, or settle for a model that doesn't fit.
 
 **Note:** These are hypotheses derived from the problem statement. In a real-world product development cycle, we would validate them through customer interviews, model usage patterns and feedback from existing customers to understand the primary drivers of Model FOMO.
 
 ## 2. Problem Statement
 
-Customers using DigitalOcean's AI platform are uncertain whether they have chosen the right model for a given prompt and whether an alternative model could better satisfy their needs.
+Customers using DigitalOcean's AI platform are uncertain whether they have chosen the right model for a given prompt and their priorities, and whether an alternative model could better satisfy their needs.
 
 ### 2.1 Proposed Product Solution
 
