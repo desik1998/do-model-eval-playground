@@ -1,7 +1,5 @@
 # Model Eval Playground
 
-For every product, tech and PoC decision on one page, see [Tradeoffs](tradeoffs.md).
-
 ## 1. Motivation
 
 **As stated in the assessment:** *Many customers have Model FOMO where they are worried if they picked the right model for a given prompt.*
@@ -254,10 +252,14 @@ See the [API contract](api.md) for every field.
 - **Formatting:** Google Java Format, enforced by the build.
 - **Steering files:** `AGENTS.md` at the root and in `backend/` give AI coding assistants the project's conventions, required checks per change and code review rules, so generated code follows the same standards.
 
-## 6. Moving from current PoC to Production
+## 6. Tradeoffs
+
+See [Tradeoffs](tradeoffs.md) for every product, tech and PoC decision, with what was chosen, what was given up and why.
+
+## 7. Moving from current PoC to Production
 
 See [Production readiness](production-readiness.md) for what changes before the PoC serves real customers.
 
-## 7. Roadmap
+## 8. Roadmap
 
 See [Roadmap](roadmap.md) for the vision and what we build next.

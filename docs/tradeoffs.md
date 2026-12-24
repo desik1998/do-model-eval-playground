@@ -1,7 +1,5 @@
 # Model Eval Playground: Tradeoffs
 
-Every major decision on one page, grouped by category and ordered by priority. Each row links to the full reasoning in the [design doc](design.md).
-
 ## Product
 
 | # | Decision | Chosen | Gave up | Why | Details |
