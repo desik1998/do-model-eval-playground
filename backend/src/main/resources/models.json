@@ -1,0 +1,169 @@
+{
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "provider": "DeepSeek",
+      "inputUsdPerMillionTokens": 0.15,
+      "outputUsdPerMillionTokens": 0.6,
+      "contextWindow": 1048576,
+      "supportedParameters": [
+        "temperature",
+        "topP",
+        "topK",
+        "reasoningEffort"
+      ],
+      "exclusiveSampling": false,
+      "reasoning": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "reference": "Text & vision · Flash",
+      "maxOutputTokens": null
+    },
+    {
+      "id": "qwen3.8-max",
+      "name": "Qwen3.8 Max",
+      "provider": "Alibaba",
+      "inputUsdPerMillionTokens": 2,
+      "outputUsdPerMillionTokens": 6,
+      "contextWindow": 1000000,
+      "supportedParameters": [
+        "temperature",
+        "topP",
+        "topK",
+        "reasoningEffort"
+      ],
+      "exclusiveSampling": false,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "reference": "Text · General purpose",
+      "maxOutputTokens": 1000000
+    },
+    {
+      "id": "openai-gpt-oss-120b",
+      "name": "GPT-OSS 120B",
+      "provider": "OpenAI",
+      "inputUsdPerMillionTokens": 0.1,
+      "outputUsdPerMillionTokens": 0.7,
+      "contextWindow": 128000,
+      "supportedParameters": [
+        "temperature",
+        "topP",
+        "topK",
+        "reasoningEffort"
+      ],
+      "exclusiveSampling": false,
+      "reasoning": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "reference": "Text · Reasoning",
+      "maxOutputTokens": 4096
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM-5.3",
+      "provider": "Z.ai",
+      "inputUsdPerMillionTokens": 0.7,
+      "outputUsdPerMillionTokens": 2.2,
+      "contextWindow": 1048576,
+      "supportedParameters": [
+        "temperature",
+        "topP",
+        "topK",
+        "reasoningEffort"
+      ],
+      "exclusiveSampling": false,
+      "reasoning": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "reference": "Text · Coding and reasoning",
+      "maxOutputTokens": 1048576
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "inputUsdPerMillionTokens": 2,
+      "outputUsdPerMillionTokens": 10,
+      "contextWindow": 1048576,
+      "supportedParameters": [
+        "temperature",
+        "topP",
+        "topK",
+        "reasoningEffort"
+      ],
+      "exclusiveSampling": false,
+      "reasoning": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "reference": "Text & vision · Reasoning",
+      "maxOutputTokens": 1048576
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "name": "MiniMax M3.1 Flash",
+      "provider": "MiniMax",
+      "inputUsdPerMillionTokens": 0.15,
+      "outputUsdPerMillionTokens": 0.6,
+      "contextWindow": 1048576,
+      "supportedParameters": [
+        "temperature",
+        "topP",
+        "topK",
+        "reasoningEffort"
+      ],
+      "exclusiveSampling": false,
+      "reasoning": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "reference": "Text · Reasoning",
+      "maxOutputTokens": 1048576
+    },
+    {
+      "id": "deepseek-v4-pro-0813",
+      "name": "DeepSeek V4 Pro 0813",
+      "provider": "DeepSeek",
+      "inputUsdPerMillionTokens": 1.32,
+      "outputUsdPerMillionTokens": 3.96,
+      "contextWindow": 1048576,
+      "supportedParameters": [
+        "temperature",
+        "topP",
+        "topK",
+        "reasoningEffort"
+      ],
+      "exclusiveSampling": false,
+      "reasoning": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "reference": "Text · Reasoning",
+      "maxOutputTokens": 1048576
+    }
+  ]
+}

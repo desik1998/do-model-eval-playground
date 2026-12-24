@@ -1,0 +1,48 @@
+# Repository: desik1998/do-model-eval-playground. Change both references if you fork it.
+name: model-eval-playground
+region: nyc
+# The CDN cache can buffer Server-Sent Events. App Platform requires this for SSE streaming.
+# It also disables CDN caching of the static frontend.
+disable_edge_cache: true
+services:
+  - name: backend
+    github:
+      repo: desik1998/do-model-eval-playground
+      branch: main
+      deploy_on_push: false
+    source_dir: /backend
+    dockerfile_path: backend/Dockerfile
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-2gb
+    health_check:
+      http_path: /actuator/health
+      initial_delay_seconds: 20
+    # MODEL_ACCESS_KEY is stored as an encrypted SECRET in the app, never in this file.
+    # Live mode refuses to start without it.
+    envs:
+      - key: INFERENCE_MODE
+        scope: RUN_TIME
+        value: live
+static_sites:
+  - name: frontend
+    github:
+      repo: desik1998/do-model-eval-playground
+      branch: main
+      deploy_on_push: false
+    source_dir: /frontend
+    build_command: npm ci --include=dev && npm run build
+    output_dir: dist
+ingress:
+  rules:
+    - match:
+        path:
+          prefix: /api
+      component:
+        name: backend
+        preserve_path_prefix: true
+    - match:
+        path:
+          prefix: /
+      component:
+        name: frontend

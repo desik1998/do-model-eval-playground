@@ -1,0 +1,18 @@
+package com.playground.exception;
+
+public enum InferenceError {
+  ACCESS,
+  BUSY,
+  CONNECTION,
+  CONTEXT,
+  FILTERED,
+  INCOMPLETE,
+  INFERENCE,
+  INTERRUPTED,
+  INVALID_VERDICT,
+  MODEL_TIMEOUT,
+  PROVIDER,
+  RATE_LIMIT,
+  TIMEOUT,
+  TRUNCATED
+}
