@@ -15,7 +15,7 @@ Run one prompt across several DigitalOcean models and compare the answers side b
 | 4:07 | End-to-end flow, with design, tradeoffs and production readiness |
 | 7:30 | Roadmap discussion |
 
-## What it does
+## What the service does
 
 - **Parallel streaming:** every selected model answers at the same time, and each answer streams into its own card.
 - **Metrics:** time to first token, total time, tokens and estimated cost, with the winner of each metric highlighted.
