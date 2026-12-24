@@ -2,7 +2,18 @@
 
 Run one prompt across several DigitalOcean models and compare the answers side by side, with speed, cost and an unbiased AI evaluation in one view.
 
-![Comparison overview](docs/screenshots/5-comparison-overview.png)
+## Demo
+
+[![Watch the demo](docs/screenshots/demo-thumbnail.png)](https://github.com/desik1998/do-model-eval-playground/releases/download/demo-video/model-eval-playground-demo.mp4)
+
+**[Watch the demo video](https://github.com/desik1998/do-model-eval-playground/releases/download/demo-video/model-eval-playground-demo.mp4)** (10:41, MP4, played at 1.5×)
+
+| Time | Section |
+| --- | --- |
+| 0:00 | Problem statement |
+| 1:15 | Product walkthrough |
+| 4:07 | End-to-end flow, with design, tradeoffs and production readiness |
+| 7:30 | Roadmap discussion |
 
 ## What it does
 
