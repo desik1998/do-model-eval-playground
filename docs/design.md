@@ -1,5 +1,7 @@
 # Model Eval Playground
 
+For every product, tech and PoC decision on one page, see [Tradeoffs](tradeoffs.md).
+
 ## 1. Motivation
 
 **As stated in the assessment:** *Many customers have Model FOMO where they are worried if they picked the right model for a given prompt.*

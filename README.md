@@ -16,6 +16,7 @@ Run one prompt across several DigitalOcean models and compare the answers side b
 | Doc | What it covers |
 | --- | --- |
 | [Design](docs/design.md) | Problem, requirements, scope, system design and tradeoffs |
+| [Tradeoffs](docs/tradeoffs.md) | Every product, tech and PoC decision on one page |
 | [Screens](docs/screens.md) | A walkthrough of every screen |
 | [API](docs/api.md) | Endpoints, stream events and errors |
 | [Production readiness](docs/production-readiness.md) | What changes before real customers use it |
