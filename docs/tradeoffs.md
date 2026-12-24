@@ -26,7 +26,7 @@
 | 7 | Deployment shape | One service that serves both the UI and the API, with `no-store, no-transform` headers on the stream | A separate static site behind the CDN; the `disable_edge_cache` setting | App Platform allows `disable_edge_cache` only with a custom domain and no static site, and the headers alone streamed correctly through the edge. | [5.4](design.md#54-compute-choices), [README](../README.md#deploy) |
 | 8 | Evaluator output | A structured verdict, validated, with labels mapped back to model names | Free-text output | A malformed or invented verdict is rejected instead of shown. | [NFR 8](design.md#32-non-functional-requirements) |
 | 9 | Architecture | Layered, with interfaces only for the live and mock implementations | Hexagonal | One provider and no database don't justify the extra layers. | [5.6](design.md#56-code-level-decisions) |
-| 10 | Model catalog | A static `models.json`, validated at startup | Discovering models at runtime | Prices, limits and supported settings were verified live and need curation. | [5.3](design.md#53-design-decisions) |
+| 10 | Model catalog | A static `models.json`, validated at startup | Discovering models at runtime | Finding the right DigitalOcean APIs for the latest models, prices and supported settings needs more work, so the demo uses a catalog verified live. | [5.3](design.md#53-design-decisions) |
 | 11 | Testing | Unit and browser tests against sample mode, with live tests on demand | Live tests on every run | They are fast, free and repeatable, and the paid tests run only when needed. | [5.6](design.md#56-code-level-decisions) |
 
 ## PoC
