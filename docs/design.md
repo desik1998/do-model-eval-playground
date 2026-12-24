@@ -6,7 +6,7 @@
 
 **Interpretation of Model FOMO:** The right model depends on what a customer values. A support bot needs answers that are cheap and fast. A legal or medical assistant needs the best answer, whatever it costs. A live chat needs the first words to arrive instantly.
 
-The differences between models are large. DigitalOcean's models differ up to 17× in list price, and the real cost of a response also depends on how many tokens each model uses.
+The differences between models are large. For example, DigitalOcean's models differ up to 17× in list price, and the real cost of a response also depends on how many tokens each model uses.
 
 Finding the right model for a given priority is hard. Leaderboards don't test the customer's own prompts, comparing by hand is slow, and judging quality is guesswork. Frequent model releases add to the uncertainty. As a result, customers overpay, spend time experimenting, or settle for a model that doesn't fit.
 
