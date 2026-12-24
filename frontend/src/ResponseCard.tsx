@@ -163,7 +163,7 @@ export default function ResponseCard({
       >
         <div ref={content}>
           {thinking && (
-            <p className="thinking">Reasoning before answering. The answer streams once the model starts writing.</p>
+            <p className="thinking">Thinking…</p>
           )}
           <ResponseText text={row.text} />
           {row.state === 'Streaming' && <span className="caret" />}

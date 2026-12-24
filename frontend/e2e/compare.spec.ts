@@ -362,7 +362,7 @@ test('reasoning requests show Thinking until the first token', async ({ page }) 
   const qwen = page.locator('.reply', { hasText: 'Qwen3.8 Max' })
   // DeepSeek reasons by default. Qwen reasons only when a reasoning effort is set.
   await expect(deepseek.getByRole('status')).toHaveText(/Thinking… \d+ s/)
-  await expect(deepseek.getByText('Reasoning before answering.', { exact: false })).toBeVisible()
+  await expect(deepseek.locator('.thinking')).toHaveText('Thinking…')
   await expect(qwen.getByRole('status')).toHaveText('Waiting')
   await expect(deepseek.getByRole('status')).toHaveText(/Complete/, { timeout: 15000 })
 })
