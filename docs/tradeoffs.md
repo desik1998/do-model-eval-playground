@@ -11,7 +11,6 @@
 | 5 | Layout | One page, with side-by-side or stacked cards | Separate pages for setup and results | Customers tweak and rerun often, so the prompt, settings and results stay in view together. | [5.1](design.md#51-user-experience-design) |
 | 6 | Settings | Edits apply on Run, and invalid values block Run | An Apply button per model | It takes fewer clicks, and mistakes are caught before they reach the provider. | [Screens](screens.md) |
 | 7 | Reasoning wait | A "Thinking…" status with a timer | Streaming the model's reasoning text | It shows progress during reasoning that can last 30 seconds or more, without adding stream events to the PoC. | [Screens](screens.md), [Production readiness](production-readiness.md) |
-| 8 | First run | Two default models, and a sample mode with scripted answers that needs no key | All seven models preselected; a live-only demo | Anyone can see a real comparison quickly and run the tests without credentials or charges. | [Screens](screens.md), [5.6](design.md#56-code-level-decisions) |
 
 ## Tech
 
